@@ -51,6 +51,24 @@ ul{list-style:none;}
 }
 .lang-menu a:hover { background: var(--secondary); color: #000; }
 
+/* تصميم إشعار الكوكيز */
+.cookie-banner {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(10, 37, 64, 0.98); backdrop-filter: blur(10px);
+  border-top: 2px solid var(--secondary);
+  color: #fff; padding: 15px 20px; z-index: 9999;
+  display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
+  box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+}
+.cookie-banner p { margin: 0; font-size: 14px; flex: 1; min-width: 250px; }
+.cookie-banner a { color: var(--accent); text-decoration: underline; }
+.cookie-banner button {
+  background: var(--secondary); color: #000; border: none; padding: 10px 25px;
+  border-radius: 50px; font-weight: 800; font-size: 14px; font-family: 'Cairo', sans-serif;
+  cursor: pointer; transition: 0.3s; white-space: nowrap;
+}
+.cookie-banner button:hover { background: #fff; transform: scale(1.05); }
+
 .contact-section { position: relative; width: 100%; min-height: 100vh; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle at center, #143a5e 0%, #0A2540 100%); overflow: hidden; padding: 120px 20px 80px; }
 .globe-bg { position: absolute; width: 700px; height: 700px; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%; background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800'); background-size: cover; opacity: 0.15; animation: rotateGlobe 30s linear infinite; box-shadow: 0 0 100px rgba(0, 180, 216, 0.2); }
 @keyframes rotateGlobe { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
@@ -99,9 +117,17 @@ ul{list-style:none;}
   .nav-links li{width:100%;}
   .nav-links a{ display:block; padding:15px 20px; border-bottom:1px solid rgba(255,255,255,0.08); }
   .nav-links a.active::after{display:none;}
-  .nav-inner { flex-wrap: wrap; }
-  .lang-dropdown { margin: 10px 0; width: 100%; text-align: center; }
-  .lang-menu { right: auto; left: 50%; transform: translateX(-50%); }
+  /* تظبيط الهيدر في الموبايل */
+  .nav-inner { flex-wrap: nowrap; justify-content: space-between; padding: 8px 0; }
+  .logo { font-size: 18px; gap: 5px; }
+  .nav-logo-img { height: 35px; }
+  .lang-dropdown { margin: 0; width: auto; order: 2; }
+  .lang-btn { padding: 5px 10px; font-size: 12px; }
+  .menu-toggle { order: 3; font-size: 18px; }
+  .nav-links { order: 4; }
+  .top-bar { padding: 5px 10px; font-size: 12px; }
+  .contact-section { padding-top: 100px; }
+  .cookie-banner { flex-direction: column; text-align: center; padding: 10px; gap: 10px; }
 }
 </style>
 </head>
@@ -181,6 +207,12 @@ ul{list-style:none;}
   <a href="https://mail.google.com/mail/?view=cm&fs=1&to=cftravel52@gmail.com" target="_blank" class="social-btn btn-email"><i class="fa-solid fa-envelope"></i></a>
 </div>
 
+<!-- إشعار الكوكيز -->
+<div class="cookie-banner" id="cookieBanner">
+  <p>نستخدم ملفات تعريف الارتباط (Cookies) لتحسين تجربتك على موقعنا. استمرارك في التصفح يعني موافقتك على <a href="#">سياسة الخصوصية</a>.</p>
+  <button onclick="acceptCookies()">موافق</button>
+</div>
+
 <script>
 const translations = {
   ar: {
@@ -234,14 +266,32 @@ window.onload = function() {
   changeLanguage(savedLang);
 };
 
+// كود إشعار الكوكيز
+function acceptCookies() {
+  localStorage.setItem('cookiesAccepted', 'true');
+  document.getElementById('cookieBanner').style.display = 'none';
+}
+window.addEventListener('load', () => {
+  if (!localStorage.getItem('cookiesAccepted')) {
+    setTimeout(() => {
+      document.getElementById('cookieBanner').style.display = 'flex';
+    }, 1000);
+  }
+});
+
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 if (menuToggle) {
   menuToggle.addEventListener('click', () => {
     navLinks.classList.toggle('show');
     const icon = menuToggle.querySelector('i');
-    if (navLinks.classList.contains('show')) { icon.classList.remove('fa-bars'); icon.classList.add('fa-xmark'); } 
-    else { icon.classList.remove('fa-xmark'); icon.classList.add('fa-bars'); }
+    if (navLinks.classList.contains('show')) {
+      icon.classList.remove('fa-bars');
+      icon.classList.add('fa-xmark');
+    } else {
+      icon.classList.remove('fa-xmark');
+      icon.classList.add('fa-bars');
+    }
   });
 }
 </script>
